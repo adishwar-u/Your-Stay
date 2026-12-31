@@ -34,8 +34,7 @@ module.exports.signup = async (req, res, next) => {
 // Handle user login
 module.exports.login = (req, res) => {
 	req.flash("success", "Welcome back!");
-	const redirectUrl = req.session.redirectUrl || "/listings";
-	delete req.session.redirectUrl;
+	const redirectUrl = res.locals.redirectUrl || "/listings";
 	res.redirect(redirectUrl);
 };
 
