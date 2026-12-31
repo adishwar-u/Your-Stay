@@ -4,8 +4,15 @@ const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 
 
 module.exports.index = async (req, res) => {
-	const allListings = await Listing.find({});
-	res.render("listings/index", { allListings });
+	const search = typeof req.query.q === "string" ? req.query.q.trim() : "";
+	const filter = {};
+	if (search) {
+		const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+		const match = new RegExp(escaped, "i");
+		filter.$or = [{ title: match }, { location: match }, { country: match }];
+	}
+	const allListings = await Listing.find(filter);
+	res.render("listings/index", { allListings, search });
 };
 
 module.exports.renderNewForm = (req, res) => {

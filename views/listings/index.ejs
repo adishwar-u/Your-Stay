@@ -106,6 +106,10 @@
   </div>
 </div>
 
+<% if (search && !allListings.length) { %>
+  <p class="mt-4">No listings found for <strong><%= search %></strong>. <a href="/listings">View all listings</a></p>
+<% } %>
+
 <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 g-4 mt-3">
   <% for (let listing of allListings) { %>
   <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
